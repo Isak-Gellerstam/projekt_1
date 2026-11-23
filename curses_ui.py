@@ -1,6 +1,22 @@
 import u1
 import curses
 
+def Show_product(stdscr, product):
+    stdscr.erase()
+
+    stdscr.addstr(2, 2, "PRODUKTDETALJER", curses.A_BOLD)
+
+    stdscr.addstr(4, 4, f"ID: {product['id']}")
+    stdscr.addstr(5, 4, f"Namn: {product['name']}")
+    stdscr.addstr(6, 4, f"Beskrivning: {product['desc']}")
+    stdscr.addstr(7, 4, f"Pris: {u1.format_currency(product['price'])}")
+    stdscr.addstr(8, 4, f"Antal: {product['quantity']}")
+
+    stdscr.addstr(12, 4, "Tryck på valfri tangent för att gå tillbaka")
+
+    stdscr.refresh()
+    stdscr.getch()
+
 def main(stdscr):
 
     try:
@@ -20,9 +36,7 @@ def main(stdscr):
 
     inventory = u1.products
 
-    selected = 0
-    message = "Select a product"
-
+    selected = 1
 
     while True:
 
@@ -38,45 +52,49 @@ def main(stdscr):
             continue
 
         name_length = 20
-        desc_length = 40
+        desc_length = max(20, min(40, width - 51))
             
         text = f"{'#':>3} {'NAMN':<{name_length}}  {'BESKRIVNING':<{desc_length}} {'PRIS':>15}  {'ANTAL':<5}"
 
-        title = f"{text}\n  {'-'*len(text)}"
+        stdscr.addstr(1, 2, text[:width-3], curses.A_BOLD | curses.color_pair(3))
+        stdscr.addstr(2, 2, ("-" * len(text))[:width-3], curses.A_BOLD | curses.color_pair(3))
+
         
-        stdscr.addstr(
-            1, 2, 
-            title,
-            curses.A_BOLD | curses.color_pair(1)
-            )
 
         if not inventory:
              stdscr.addstr(2,4, "no inventory")
 
-        for idx, product in enumerate(inventory, start=1):
-            name = u1.truncate(product['name'], name_length)
-            desc = u1.truncate(product['desc'], desc_length)
-            price = u1.format_currency(product['price'])
-            quantity = product['quantity']
+        else:
+            for idx, product in enumerate(inventory, start=1):
+                row = 4 + idx
 
-            products = f"{idx:>2}){name:<{name_length}}{desc:<{desc_length}}{price:>15}{quantity:<5}"
+                if row >= height - 4:
+                    break
 
-            attr = curses.color_pair(5)
+                name = u1.truncate(product['name'], name_length)
+                desc = u1.truncate(product['desc'], desc_length)
+                price = u1.format_currency(product['price'])
+                quantity = product['quantity']
 
-            if idx == selected:
-                attr |= curses.A_REVERSE | curses.A_BOLD
+                if idx == selected:
+                    attr = curses.A_REVERSE | curses.A_BOLD
+                elif quantity == 0:
+                    attr = curses.color_pair(3)
+                elif quantity <= 2:
+                    attr = curses.color_pair(2)
+                else:
+                    attr = curses.color_pair(4)
 
-            stdscr.addstr(1 + idx ,4, products, attr)
+
+                line = f"{idx:>2}) {name:<{name_length}} {desc:<{desc_length}} {price:>15} {quantity:<5}"
+
+                stdscr.addnstr(row, 2, line, width-3, attr)
+
+            
 
         # Instruktioner
-        stdscr.addstr(
-            height - 3, 2,
-            "UP/DOWN or W/S: move | ENTER: select"
-        )
-        stdscr.addstr(
-            height - 2, 2,
-            "R: refresh | Q: quit"
-        )
+        stdscr.addstr(height - 3, 2, "UP/DOWN or W/S: move | ENTER: select")
+        stdscr.addstr(height - 2, 2, "Q: quit")
 
         stdscr.refresh()
 
@@ -91,13 +109,10 @@ def main(stdscr):
             if inventory:
                 selected = (selected + 1) % len(inventory)
 
-        # elif key in (10, 13, curses.KEY_ENTER):
-        #     pass
+        elif key in (10, 13, curses.KEY_ENTER):
+            pass
 
-        elif key == ord("r"):
-            stdscr.refresh
-
-        # Avsluta
+       
         elif key == ord("q"):
             break
 
