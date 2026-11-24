@@ -1,21 +1,120 @@
+import textwrap
 import u1
 import curses
 
-def Show_product(stdscr, product):
-    stdscr.erase()
 
-    stdscr.addstr(2, 2, "PRODUKTDETALJER", curses.A_BOLD)
+min_width = 80
+min_height = 15
 
-    stdscr.addstr(4, 4, f"ID: {product['id']}")
-    stdscr.addstr(5, 4, f"Namn: {product['name']}")
-    stdscr.addstr(6, 4, f"Beskrivning: {product['desc']}")
-    stdscr.addstr(7, 4, f"Pris: {u1.format_currency(product['price'])}")
-    stdscr.addstr(8, 4, f"Antal: {product['quantity']}")
+def safe_addstr(window, y, x, text, attr=0):
+    height, width = window.getmaxyx()
 
-    stdscr.addstr(12, 4, "Tryck på valfri tangent för att gå tillbaka")
+    if y < 0 or y >= height or x < 0 or x >= width -1:
+        return
+    try:
+        window.addnstr(y, x, str(text), width - x - 1, attr)
+    except curses.error:
+        pass
 
-    stdscr.refresh()
-    stdscr.getch()
+def color(number):
+    if curses.has_colors():
+        curses.init_pair(1, curses.COLOR_RED, curses.COLOR_BLACK)
+        curses.init_pair(2, curses.COLOR_BLUE, curses.COLOR_BLACK)
+        curses.init_pair(3, curses.COLOR_CYAN, curses.COLOR_BLACK)
+        curses.init_pair(4, curses.COLOR_GREEN, curses.COLOR_BLACK)
+        curses.init_pair(5, curses.COLOR_WHITE, curses.COLOR_BLACK)
+        curses.init_pair(6, curses.COLOR_YELLOW, curses.COLOR_BLACK)
+        return curses.color_pair(number)
+    return curses.A_NORMAL
+
+
+def draw_inventory(stdscr, inventory, selected, top, page_size):
+    height, width = stdscr.getmaxyx()
+
+    name_length = 20
+    desc_width = max(20, min(40, width - 51))
+
+    
+    safe_addstr(stdscr, 1, 2, "LAGERHANTERING", curses.A_BOLD | color(3))
+    safe_addstr(stdscr, 2, 2, f"Totalt {len(inventory)} produkter")
+
+    header = f"{'#':>4} {'NAMN':<20} {'BESKRIVNING':<{desc_width}} {'PRIS':>14} {'ANTAL':>6}"
+    
+    safe_addstr(stdscr, 4, 2, header, curses.A_BOLD | color(3))
+    safe_addstr(stdscr, 5, 2, "-" * len(header), color(3))
+
+
+    if not inventory:
+            safe_addstr(stdscr, 2, 4, "no inventory", color(2))
+
+    else:
+        visible = inventory[top:top + page_size]
+        for i, product in enumerate(visible):
+            idx = top + i
+            row = 6 + i
+
+            name = u1.truncate(product['name'], name_length)
+            description = u1.truncate(product['desc'], desc_width)
+            price = u1.truncate(str(u1.format_currency(product['price'])),14)
+            quantity = u1.truncate(str(product['quantity']),6)
+
+
+            line = f"{idx+1:>3}) {name:<{name_length}} {description:<{desc_width}} {price:>14} {quantity:>6}"
+
+
+            if idx == selected:
+                attr = curses.A_REVERSE | curses.A_BOLD
+            elif product["quantity"] == 0:
+                attr = color(1)
+            elif product["quantity"] <= 2:
+                attr = color(2)
+            else:
+                attr = color(4)
+
+            safe_addstr(stdscr, row, 2, line, attr)
+
+        if inventory:
+            first = top + 1
+            last = min(top + page_size, len(inventory))
+            status = f"Visar {first}-{last} av {len(inventory)} | Markerad: {selected + 1}"
+        else:
+            status = "Inga produkter att visa"
+
+        safe_addstr(stdscr, height - 3, 2, status, color(1))
+        safe_addstr(stdscr, height - 2, 2, "UP/DOWN eller W/S: flytta | PgUp/PgDn: sida")
+        safe_addstr(stdscr, height - 1, 2, "ENTER: produktdetaljer | Q: avsluta")
+
+def show_product(stdscr, product):
+    while True:
+        stdscr.erase()
+        height, width = stdscr.getmaxyx()
+
+        if height < min_height or width < min_width:
+            safe_addstr(stdscr, 0, 0, f"Gör terminalen minst {min_width}x{min_height}.")
+            safe_addstr(stdscr, 1, 0, " ESC: tillbaka")
+
+        else:
+            safe_addstr(stdscr, 2, 2, "PRODUKTDETALJER", curses.A_BOLD | color(3))
+            safe_addstr(stdscr, 4, 4, f"ID:       {product.get('id', '-')}")
+            safe_addstr(stdscr, 5, 4, f"Namn:     {product['name']}")
+            safe_addstr(stdscr, 6, 4, f"Pris:     {u1.format_currency(product['price'])}")
+            safe_addstr(stdscr, 7, 4, f"Antal:    {product['quantity']}")
+            safe_addstr(stdscr, 9, 4, "Beskrivning:", curses.A_BOLD)
+
+
+            lines = textwrap.wrap(str(product["desc"]), width=max(10, width - 9))
+            for i, line in enumerate(lines):
+                if 11 + i >= height - 3:
+                    break
+                safe_addstr(stdscr, 11 + i, 4, line)
+
+            safe_addstr(stdscr, height - 2, 2, "B eller ESC: tillbaka", color(1))
+
+        stdscr.refresh()
+        key = stdscr.getch()
+        if key in (27, ord("b"), ord("B"), curses.KEY_BACKSPACE):
+            return
+
 
 def main(stdscr):
 
@@ -26,94 +125,57 @@ def main(stdscr):
 
     stdscr.keypad(True)
 
-    if curses.has_colors():
-            curses.init_pair(1, curses.COLOR_RED, curses.COLOR_BLACK)
-            curses.init_pair(2, curses.COLOR_BLUE, curses.COLOR_BLACK)
-            curses.init_pair(3, curses.COLOR_CYAN, curses.COLOR_BLACK)
-            curses.init_pair(4, curses.COLOR_GREEN, curses.COLOR_BLACK)
-            curses.init_pair(5, curses.COLOR_WHITE, curses.COLOR_BLACK)
-            curses.init_pair(6, curses.COLOR_YELLOW, curses.COLOR_BLACK)
-
     inventory = u1.products
 
-    selected = 1
+    selected = 0
+
+    top = 0
 
     while True:
 
         stdscr.erase()
-
         height, width = stdscr.getmaxyx()
 
-        if height < 15 or width < 90:
-            stdscr.addstr(0, 0, f"Make terminal larger: {width}x{height} (need 90x15, Q to quit)")
+        if height < min_height or width < min_width:
+            safe_addstr(stdscr, 0, 0, f"Terminalen är {width}x{height}. Minst {min_width}x{min_height} krävs.")
+            safe_addstr(stdscr, 1, 0, "Q: avsluta")
             stdscr.refresh()
-            if stdscr.getch() == ord("q"):
+            if stdscr.getch() in (ord("q"), ord("Q")):
                 break
             continue
-
-        name_length = 20
-        desc_length = max(20, min(40, width - 51))
-            
-        text = f"{'#':>3} {'NAMN':<{name_length}}  {'BESKRIVNING':<{desc_length}} {'PRIS':>15}  {'ANTAL':<5}"
-
-        stdscr.addstr(1, 2, text[:width-3], curses.A_BOLD | curses.color_pair(3))
-        stdscr.addstr(2, 2, ("-" * len(text))[:width-3], curses.A_BOLD | curses.color_pair(3))
-
         
-
-        if not inventory:
-             stdscr.addstr(2,4, "no inventory")
-
+        page_size = height - 9
+        if inventory:
+            selected = max(0, min(selected, len(inventory) - 1))
+            if selected < top:
+                top = selected
+            elif selected >= top + page_size:
+                top = selected - page_size + 1
+            top = min(top, max(0, len(inventory) - page_size))
         else:
-            for idx, product in enumerate(inventory, start=1):
-                row = 4 + idx
-
-                if row >= height - 4:
-                    break
-
-                name = u1.truncate(product['name'], name_length)
-                desc = u1.truncate(product['desc'], desc_length)
-                price = u1.format_currency(product['price'])
-                quantity = product['quantity']
-
-                if idx == selected:
-                    attr = curses.A_REVERSE | curses.A_BOLD
-                elif quantity == 0:
-                    attr = curses.color_pair(3)
-                elif quantity <= 2:
-                    attr = curses.color_pair(2)
-                else:
-                    attr = curses.color_pair(4)
+            selected = 0
+            top = 0
 
 
-                line = f"{idx:>2}) {name:<{name_length}} {desc:<{desc_length}} {price:>15} {quantity:<5}"
-
-                stdscr.addnstr(row, 2, line, width-3, attr)
-
-            
-
-        # Instruktioner
-        stdscr.addstr(height - 3, 2, "UP/DOWN or W/S: move | ENTER: select")
-        stdscr.addstr(height - 2, 2, "Q: quit")
-
+        draw_inventory(stdscr, inventory, selected, top, page_size)
         stdscr.refresh()
-
-
         key = stdscr.getch()
 
-        if key in (curses.KEY_UP, ord("w")):
-            if inventory:
-                selected = (selected - 1) % len(inventory)
-
-        elif key in (curses.KEY_DOWN, ord("s")):
-            if inventory:
-                selected = (selected + 1) % len(inventory)
-
-        elif key in (10, 13, curses.KEY_ENTER):
-            pass
-
-       
-        elif key == ord("q"):
+        if key in (ord("q"), ord("Q")):
             break
+        if not inventory:
+            continue
 
-curses.wrapper(main)
+        if key in (curses.KEY_UP, ord("w"), ord("W")):
+            selected = (selected - 1) % len(inventory)
+        elif key in (curses.KEY_DOWN, ord("s"), ord("S")):
+            selected = (selected + 1) % len(inventory)
+        elif key == curses.KEY_PPAGE:
+            selected = max(0, selected - page_size)
+        elif key == curses.KEY_NPAGE:
+            selected = min(len(inventory) - 1, selected + page_size)
+        elif key in (10, 13, curses.KEY_ENTER):
+            show_product(stdscr, inventory[selected])
+
+if __name__ == "__main__":
+    curses.wrapper(main)
