@@ -154,16 +154,16 @@ def add_product():
 
 
 def save_products(products):
-    csv_file_path = "db_products.csv"
+    csv_file_path = "inventory.CSV"
 
     try:
         with open(csv_file_path, mode='w', newline='', encoding="UTF-8") as file:
             writer = csv.DictWriter(file, fieldnames=["id", "name", "desc", "price", "quantity"])
             writer.writeheader()
             writer.writerows(products)
-        print(f"{GREEN}Ändringarna har sparats.{RESET}")
+        return "Ändringarna har sparats."
     except OSError as error:
-        print(f"{RED}Kunde inte spara filen: {error}{RESET}")
+        return f"Kunde inte spara filen: {error}"
 
 
 
@@ -249,63 +249,63 @@ if not products:
 
 # while True:
 
-    clear_screen()
+#     clear_screen()
 
-    list_products(products)
+#     list_products(products)
 
-    print("-" * 100)
+#     print("-" * 100)
 
-    option = input("Vad vill du göra?\n# = visa produkt | L = lägg till | T = ta bort | E = ändra | Q = avsluta: ").upper()
+#     option = input("Vad vill du göra?\n# = visa produkt | L = lägg till | T = ta bort | E = ändra | Q = avsluta: ").upper()
 
 
-    if option.isdigit():
+#     if option.isdigit():
 
-        idx = int(option)
+#         idx = int(option)
 
-        if 0 < idx <= len(products):
-            view_product(idx - 1, products)
+#         if 0 < idx <= len(products):
+#             view_product(idx - 1, products)
 
-            input("\nTryck Enter för att fortsätta...")
+#             input("\nTryck Enter för att fortsätta...")
 
-        else:
-            print(f"{RED}Produkten finns inte.{RESET}")
+#         else:
+#             print(f"{RED}Produkten finns inte.{RESET}")
 
-            input("Tryck Enter för att fortsätta...")
+#             input("Tryck Enter för att fortsätta...")
 
-    else:
-        if option == "Q":
-            exit()
+#     else:
+#         if option == "Q":
+#             exit()
 
-        elif option == "T":
-            clear_screen()
+#         elif option == "T":
+#             clear_screen()
 
-            list_products(products)
+#             list_products(products)
 
-            print("-" * 100)
+#             print("-" * 100)
 
-            remove_product()
+#             remove_product()
 
-        elif option == "E":
-            clear_screen()
+#         elif option == "E":
+#             clear_screen()
 
-            list_products(products)
+#             list_products(products)
 
-            print("-" * 100)
+#             print("-" * 100)
 
-            edit_product()
+#             edit_product()
 
-        elif option == "L":
-            clear_screen()
+#         elif option == "L":
+#             clear_screen()
 
-            list_products(products)
+#             list_products(products)
 
-            print("-" * 100)
+#             print("-" * 100)
 
-            add_product()
+#             add_product()
 
-        else:
-            print(f"{RED}Felaktigt val.{RESET}")
+#         else:
+#             print(f"{RED}Felaktigt val.{RESET}")
 
-            input("Tryck Enter för att fortsätta...")
+#             input("Tryck Enter för att fortsätta...")
 
 
