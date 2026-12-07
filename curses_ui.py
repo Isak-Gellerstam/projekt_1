@@ -56,7 +56,7 @@ def draw_inventory(stdscr, inventory, selected, top, page_size):
             name = u1.truncate(product['name'], name_length)
             description = u1.truncate(product['desc'], desc_width)
             price = u1.truncate(str(u1.format_currency(product['price'])),14)
-            quantity = u1.truncate(str(product['quantity']),6)
+            quantity = u1.truncate(str(product['produced']),6)
 
 
             line = f"{idx+1:>3}) {name:<{name_length}} {description:<{desc_width}} {price:>14} {quantity:>6}"
@@ -64,9 +64,9 @@ def draw_inventory(stdscr, inventory, selected, top, page_size):
 
             if idx == selected:
                 attr = curses.A_REVERSE | curses.A_BOLD
-            elif product["quantity"] == 0:
+            elif product["produced"] == 0:
                 attr = color(1)
-            elif product["quantity"] <= 2:
+            elif product["produced"] <= 2:
                 attr = color(2)
             else:
                 attr = color(4)
@@ -98,7 +98,7 @@ def show_product(stdscr, product):
             safe_addstr(stdscr, 4, 4, f"ID:       {product.get('id', '-')}")
             safe_addstr(stdscr, 5, 4, f"Namn:     {product['name']}")
             safe_addstr(stdscr, 6, 4, f"Pris:     {u1.format_currency(product['price'])}")
-            safe_addstr(stdscr, 7, 4, f"Antal:    {product['quantity']}")
+            safe_addstr(stdscr, 7, 4, f"Antal:    {product['produced']}")
             safe_addstr(stdscr, 9, 4, "Beskrivning:", curses.A_BOLD)
 
 

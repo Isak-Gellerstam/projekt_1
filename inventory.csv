@@ -1,51 +1,51 @@
-id,name,desc,price,quantity
-1,Bugatti Chiron Super Sport 300+,Extremt exklusiv Chiron-version byggd för mycket höga topphastigheter.,52000000,1
-2,Bugatti Chiron Pur Sport,Kurvfokuserad Chiron med kortare utväxling och förbättrad aerodynamik.,42000000,1
-3,Bugatti Divo,Limiterad Bugatti med avancerad aerodynamik och fokus på väghållning.,78000000,1
-4,Bugatti Centodieci,Ultrasällsynt hyllning till EB110 med W16-motor.,120000000,1
-5,Bugatti La Voiture Noire,Unik specialbyggd W16-hyperbil i ett enda exemplar.,190000000,1
-6,Bugatti Mistral,Öppen W16-hyperbil med mycket begränsad produktion.,65000000,1
-7,Bugatti Tourbillon,Nästa generations Bugatti med V16-hybriddrivlina.,48000000,1
-8,Koenigsegg Jesko Absolut,Svensk hyperbil utvecklad för extremt låg luftmotståndskoefficient.,45000000,1
-9,Koenigsegg Jesko Attack,Banorienterad Jesko med aktiv aerodynamik och kraftigt marktryck.,43000000,1
-10,Koenigsegg Gemera,Fyrasitsig svensk megabil med avancerad hybriddrivlina.,35000000,2
-11,Koenigsegg CC850,Limiterad hyllning till CC8S med innovativ växellåda.,52000000,1
-12,Koenigsegg Regera,Sällsynt hybridmegabil med Koenigsegg Direct Drive.,42000000,1
-13,Koenigsegg Agera RS,Eftertraktad Agera-version känd för sina hastighetsrekord.,65000000,1
-14,Koenigsegg One:1,Extremt limiterad modell med ett hästkraft-till-kilo-förhållande nära 1:1.,95000000,1
-15,Koenigsegg CCXR Trevita,Mycket sällsynt CCXR med särskild kolfiberkaross.,70000000,1
-16,Pagani Huayra BC,Limiterad Huayra med lättviktskonstruktion och V12-motor.,55000000,1
-17,Pagani Huayra Roadster BC,Öppen och mycket sällsynt prestandaversion av Huayra.,60000000,1
-18,Pagani Utopia,Handbyggd V12-hyperbil med klassisk Pagani-design.,43000000,1
-19,Pagani Zonda Cinque,En av Paganis mest eftertraktade och begränsade Zonda-varianter.,140000000,1
-20,Pagani Zonda HP Barchetta,Ultrasällsynt öppen specialversion av Zonda.,180000000,1
-21,Rimac Nevera,Elektrisk hyperbil med fyra motorer och extrem acceleration.,28000000,2
-22,Rimac Nevera R,Banorienterad vidareutveckling av den elektriska Nevera.,35000000,1
-23,Pininfarina Battista,Italienskdesignad eldriven hyperbil baserad på avancerad elteknik.,27000000,2
-24,McLaren Speedtail,Tretitsig hyper-GT med aerodynamisk långsvansdesign.,48000000,1
-25,McLaren Sabre,Mycket limiterad McLaren med kraftfull V8-motor.,45000000,1
-26,McLaren Senna GTR,Banfokuserad och extremt lätt McLaren för racingbanor.,32000000,1
-27,McLaren Elva,Ultralätt öppen speedster utan traditionell vindruta.,25000000,1
-28,McLaren W1,Modern McLaren-hyperbil med V8-hybriddrivlina.,30000000,1
-29,Ferrari F80,Limiterad Ferrari-hyperbil med hybridteknik och aktiv aerodynamik.,45000000,1
-30,Ferrari Daytona SP3,Ferrari i Icona-serien inspirerad av historiska sportprototyper.,35000000,1
-31,Ferrari LaFerrari Aperta,Sällsynt öppen version av Ferraris V12-hybridflaggskepp.,85000000,1
-32,Ferrari Monza SP2,Tvåsitsig Ferrari-speedster i limiterad Icona-serie.,32000000,1
-33,Ferrari FXX-K Evo,Extrem Ferrari-banbil med omfattande aerodynamikpaket.,55000000,1
-34,Lamborghini Sian FKP 37,Limiterad Lamborghini med V12 och elektrifierat system.,42000000,1
-35,Lamborghini Veneno,Ultrasällsynt jubileumsmodell med dramatisk aerodynamik.,110000000,1
-36,Lamborghini Centenario,Limiterad V12-specialmodell skapad till Ferruccio Lamborghinis ära.,42000000,1
-37,Lamborghini Countach LPI 800-4,Modern tolkning av Countach med elektrifierad V12.,35000000,1
-38,Lamborghini Essenza SCV12,Extremt limiterad V12-banbil framtagen för bankörning.,29000000,1
-39,Aston Martin Valkyrie,Aerodynamisk hyperbil med högvarvig V12-motor.,47000000,1
-40,Aston Martin Valkyrie AMR Pro,Banspecialiserad Valkyrie med extremt marktryck.,60000000,1
-41,Aston Martin Victor,Unikt specialbygge med V12 och manuell växellåda.,75000000,1
-42,Aston Martin Vulcan,Limiterad V12-banbil med kolfiberchassi.,35000000,1
-43,Mercedes-AMG ONE,Formel 1-inspirerad hyperbil med avancerad hybriddrivlina.,48000000,1
-44,Apollo Intensa Emozione,Mycket limiterad och extremt designad V12-hyperbil.,42000000,1
-45,Gordon Murray T.50,Förarfokuserad V12-hyperbil med central sittposition och fläktteknik.,38000000,1
-46,Gordon Murray T.50s Niki Lauda,Renodlad banversion av T.50 med mycket låg vikt.,48000000,1
-47,Hennessey Venom F5,Amerikansk hyperbil utvecklad med fokus på extrem topphastighet.,35000000,1
-48,SSC Tuatara,Amerikansk lågbyggd hyperbil med dubbelturboladdad V8.,30000000,1
-49,De Tomaso P72,Limiterad retroinspirerad hyperbil med modern konstruktion.,26000000,1
-50,Zenvo Aurora Agil,Dansk högprestandabil med banfokuserad aerodynamik.,40000000,1
+id,name,desc,price,produced
+1,Bugatti Chiron Super Sport 300+,Extremt exklusiv Chiron-version byggd för mycket höga topphastigheter.,52000000.0,30
+2,Bugatti Chiron Pur Sport,Kurvfokuserad Chiron med kortare utväxling och förbättrad aerodynamik.,42000000.0,60
+3,Bugatti Divo,Limiterad Bugatti med avancerad aerodynamik och fokus på väghållning.,78000000.0,40
+4,Bugatti Centodieci,Ultrasällsynt hyllning till EB110 med W16-motor.,120000000.0,10
+5,Bugatti La Voiture Noire,Unik specialbyggd W16-hyperbil i ett enda exemplar.,190000000.0,1
+6,Bugatti Mistral,Öppen W16-hyperbil med mycket begränsad produktion.,65000000.0,99
+7,Bugatti Tourbillon,Nästa generations Bugatti med V16-hybriddrivlina.,48000000.0,250
+8,Koenigsegg Jesko Absolut,Svensk hyperbil utvecklad för extremt låg luftmotståndskoefficient.,45000000.0,125
+9,Koenigsegg Jesko Attack,Banorienterad Jesko med aktiv aerodynamik och kraftigt marktryck.,43000000.0,125
+10,Koenigsegg Gemera,Fyrasitsig svensk megabil med avancerad hybriddrivlina.,35000000.0,300
+11,Koenigsegg CC850,Limiterad hyllning till CC8S med innovativ växellåda.,52000000.0,70
+12,Koenigsegg Regera,Sällsynt hybridmegabil med Koenigsegg Direct Drive.,42000000.0,85
+13,Koenigsegg Agera RR,Eftertraktad Agera-version känd för sina hastighetsrekord.,65000000.0,25
+14,Koenigsegg One:1,Extremt limiterad modell med ett hästkraft-till-kilo-förhållande nära 1:1.,95000000.0,7
+15,Koenigsegg CCXR Trevita,Mycket sällsynt CCXR med särskild kolfiberkaross.,70000000.0,2
+16,Pagani Huayra BC,Limiterad Huayra med lättviktskonstruktion och V12-motor.,55000000.0,20
+17,Pagani Huayra Roadster BC,Öppen och mycket sällsynt prestandaversion av Huayra.,60000000.0,40
+18,Pagani Utopia,Handbyggd V12-hyperbil med klassisk Pagani-design.,43000000.0,99
+19,Pagani Zonda Cinque,En av Paganis mest eftertraktade och begränsade Zonda-varianter.,140000000.0,10
+20,Pagani Zonda HP Barchetta,Ultrasällsynt öppen specialversion av Zonda.,180000000.0,3
+21,Rimac Nevera,Elektrisk hyperbil med fyra motorer och extrem acceleration.,28000000.0,150
+22,Rimac Nevera R,Banorienterad vidareutveckling av den elektriska Nevera.,35000000.0,40
+23,Pininfarina Battista,Italienskdesignad eldriven hyperbil baserad på avancerad elteknik.,27000000.0,150
+24,McLaren Speedtail,Tretitsig hyper-GT med aerodynamisk långsvansdesign.,48000000.0,106
+25,McLaren Sabre,Mycket limiterad McLaren med kraftfull V8-motor.,45000000.0,15
+26,McLaren Senna GTR,Banfokuserad och extremt lätt McLaren för racingbanor.,32000000.0,75
+27,McLaren Elva,Ultralätt öppen speedster utan traditionell vindruta.,25000000.0,149
+28,McLaren W1,Modern McLaren-hyperbil med V8-hybriddrivlina.,30000000.0,399
+29,Ferrari F80,Limiterad Ferrari-hyperbil med hybridteknik och aktiv aerodynamik.,45000000.0,799
+30,Ferrari Daytona SP3,Ferrari i Icona-serien inspirerad av historiska sportprototyper.,35000000.0,599
+31,Ferrari LaFerrari Aperta,Sällsynt öppen version av Ferraris V12-hybridflaggskepp.,85000000.0,210
+32,Ferrari Monza SP2,Tvåsitsig Ferrari-speedster i limiterad Icona-serie.,32000000.0,499
+33,Ferrari FXX-K Evo,Extrem Ferrari-banbil med omfattande aerodynamikpaket.,55000000.0,40
+34,Lamborghini Sian FKP 37,Limiterad Lamborghini med V12 och elektrifierat system.,42000000.0,63
+35,Lamborghini Veneno,Ultrasällsynt jubileumsmodell med dramatisk aerodynamik.,110000000.0,13
+36,Lamborghini Centenario,Limiterad V12-specialmodell skapad till Ferruccio Lamborghinis ära.,42000000.0,40
+37,Lamborghini Countach LPI 800-4,Modern tolkning av Countach med elektrifierad V12.,35000000.0,112
+38,Lamborghini Essenza SCV12,Extremt limiterad V12-banbil framtagen för bankörning.,29000000.0,40
+39,Aston Martin Valkyrie,Aerodynamisk hyperbil med högvarvig V12-motor.,47000000.0,150
+40,Aston Martin Valkyrie AMR Pro,Banspecialiserad Valkyrie med extremt marktryck.,60000000.0,40
+41,Aston Martin Victor,Unikt specialbygge med V12 och manuell växellåda.,75000000.0,1
+42,Aston Martin Vulcan,Limiterad V12-banbil med kolfiberchassi.,35000000.0,24
+43,Mercedes-AMG ONE,Formel 1-inspirerad hyperbil med avancerad hybriddrivlina.,48000000.0,275
+44,Apollo Intensa Emozione,Mycket limiterad och extremt designad V12-hyperbil.,42000000.0,10
+45,Gordon Murray T.50,Förarfokuserad V12-hyperbil med central sittposition och fläktteknik.,38000000.0,100
+46,Gordon Murray T.50s Niki Lauda,Renodlad banversion av T.50 med mycket låg vikt.,48000000.0,25
+47,Hennessey Venom F5,Amerikansk hyperbil utvecklad med fokus på extrem topphastighet.,35000000.0,24
+48,SSC Tuatara,Amerikansk lågbyggd hyperbil med dubbelturboladdad V8.,30000000.0,100
+49,De Tomaso P72,Limiterad retroinspirerad hyperbil med modern konstruktion.,26000000.0,72
+50,Zenvo Aurora Agil,Dansk högprestandabil med banfokuserad aerodynamik.,40000000.0,100
