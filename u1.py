@@ -17,7 +17,6 @@ def format_currency(value):
     try:
         return locale.currency(value, grouping=True)
     except ValueError:
-        # om svenska inställningar saknas på datorn
         return f"{value:,.2f} kr".replace(",", " ").replace(".", ",")
 
 

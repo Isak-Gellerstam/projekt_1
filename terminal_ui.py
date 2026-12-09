@@ -2,11 +2,15 @@
 terminal_ui.py: den enkla terminalversionen av lagerhanteraren (print och input).
 Samma data som curses_ui.py, båda använder u1.py för att läsa och spara inventory.csv.
 
-Starta med:  python terminal_ui.py
 '''
 
 import os
 import u1
+
+import os
+import subprocess
+
+
 
 
 # Färger ANSI-koder
@@ -21,8 +25,10 @@ CYAN = "\033[96m"
 GRAY = "\033[90m"
 
 
-def clear_screen():
-    os.system("cls" if os.name == "nt" else "clear")
+
+def clear_terminal():
+    command = 'cls' if os.name == 'nt' else 'clear'
+    subprocess.run(command, shell=True)
 
 
 def pause():
@@ -30,7 +36,6 @@ def pause():
 
 
 def price_color(price):
-    # samma prisklasser som i curses-versionen
     if price < 30_000_000:
         return GREEN
     elif price < 50_000_000:
@@ -59,7 +64,8 @@ def ask_name(prompt):
         name = input(prompt).strip()
         if name:
             return name
-        print(f"{RED}Namnet får inte vara tomt.{RESET}")
+        else:
+            print(f"{RED}Namnet får inte vara tomt.{RESET}")
 
 
 def list_products(products):
@@ -86,7 +92,7 @@ def list_products(products):
 
 
 def view_product(product):
-    clear_screen()
+    clear_terminal()
 
     print(f"{BOLD}{CYAN}{'=' * 50}{RESET}")
     print(f"{BOLD}{CYAN}  {product['name']}{RESET}")
@@ -202,12 +208,11 @@ def edit_product(products):
 
 
 def main():
-    os.system("")       # slår på ANSI-färger i den vanliga Windows-terminalen
-
+  
     products = u1.products
 
     while True:
-        clear_screen()
+        clear_terminal()
         list_products(products)
 
         option = input("Vad vill du göra?\n# = visa produkt | L = lägg till | T = ta bort | E = ändra | Q = avsluta: ").strip().upper()

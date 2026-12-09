@@ -64,12 +64,13 @@ def draw_inventory(stdscr, inventory, selected, top, page_size):
 
             if idx == selected:
                 attr = curses.A_REVERSE | curses.A_BOLD
-            elif product["produced"] == 0:
-                attr = color(1)
-            elif product["produced"] <= 2:
-                attr = color(2)
+           
+            elif product["price"] >= 100_000_000:
+                attr = color(6)
+            elif product["price"] <= 30_000_000:
+                attr = color(7)
             else:
-                attr = color(4)
+                attr = color(5)
 
             safe_addstr(stdscr, row, 2, line, attr)
 
