@@ -1,7 +1,9 @@
 '''
-terminal_ui.py: den enkla terminalversionen av lagerhanteraren (print och input).
-Samma data som curses_ui.py, båda använder u1.py för att läsa och spara inventory.csv.
+terminal_ui.PY: terminal vartionen en lager hanterare för en bilhandlare
 
+__author__  = "isak gellerstam"
+__version__ = "1.0.0"
+__email__   = "lillebrorisakpeter.gellerstam@elev.ga.ntig.se"
 '''
 
 import os
@@ -47,7 +49,6 @@ def price_color(price):
 
 
 def ask_number(prompt, type_=float):
-    # frågar tills man skriver ett giltigt tal. "52 000 000,5" fungerar också
     while True:
         try:
             number = type_(input(prompt).replace(",", ".").replace(" ", ""))
@@ -59,7 +60,6 @@ def ask_number(prompt, type_=float):
 
 
 def ask_name(prompt):
-    # namnet får inte vara tomt
     while True:
         name = input(prompt).strip()
         if name:
@@ -108,7 +108,6 @@ def view_product(product):
 
 
 def print_saved(message):
-    # save_products returnerar ett meddelande, grönt om det gick bra och rött annars
     if message.startswith("Kunde inte"):
         print(f"{RED}{message}{RESET}")
     else:

@@ -1,3 +1,11 @@
+'''
+curses_ui.PY: curses vartionen av en lager hanterare för en bilhandlare
+
+__author__  = "isak gellerstam"
+__version__ = "1.0.0"
+__email__   = "lillebrorisakpeter.gellerstam@elev.ga.ntig.se"
+'''
+
 import textwrap
 import u1
 import curses
