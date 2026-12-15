@@ -63,24 +63,36 @@ def product_form(stdscr, inventory, index=None):
     return message
 
 def read_field(stdscr, title, label, value, error=""):
+    curses.curs_set(1)
     text = str(value)
 
     while True:
         stdscr.erase()
-        _, width = stdscr.getmaxyx()
+        height, width = stdscr.getmaxyx()
+
+        field_width = max(1, min(48, width - 3))
+        visible_text = text[-field_width:]
 
         safe_addstr(stdscr, 2, 2, title, curses.A_BOLD)
         safe_addstr(stdscr, 4, 2, label)
         safe_addstr(stdscr, 5, 2, text[-max(1, width - 3):])
         safe_addstr(stdscr, 7, 2, error)
         safe_addstr(stdscr, 9, 2, "Enter sparar fältet | Esc avbryter")
+
+        visible_text = text[-max(1, width - 3):]
+
+        if height > 5 and width > 2:
+            stdscr.move(5, min(2 + len(visible_text), width - 1))
+        
         stdscr.refresh()
 
         key = stdscr.get_wch()
 
         if key in ("\n", "\r", curses.KEY_ENTER):
+            curses.curs_set(0)
             return text
         if key == "\x1b":
+            curses.curs_set(0)
             return None
         if key in ("\b", "\x7f", curses.KEY_BACKSPACE):
             text = text[:-1]
@@ -116,14 +128,14 @@ def draw_inventory(stdscr, inventory, selected, top, page_size, message=""):
     name_length = 20
     desc_width = max(20, min(40, width - 51))
 
+    titel = "LAGERHANTERING"
     
-    safe_addstr(stdscr, 1, 2, "LAGERHANTERING", curses.A_BOLD | color(3))
-    safe_addstr(stdscr, 2, 2, f"Totalt {len(inventory)} produkter")
+    safe_addstr(stdscr, 1, width // 2 - len(titel)//2, titel, curses.A_BOLD | color(3))
 
     header = f"{'#':>4} {'NAMN':<20} {'BESKRIVNING':<{desc_width}} {'PRIS':>14} {'ANTAL':>6}"
     
-    safe_addstr(stdscr, 4, 2, header, curses.A_BOLD | color(3))
-    safe_addstr(stdscr, 5, 2, "-" * len(header), color(3))
+    safe_addstr(stdscr, 3, 2, header, curses.A_BOLD | color(3))
+    safe_addstr(stdscr, 4, 2, "-" * len(header), color(3))
 
 
     if not inventory:
@@ -132,7 +144,7 @@ def draw_inventory(stdscr, inventory, selected, top, page_size, message=""):
         visible = inventory[top:top + page_size]
         for i, product in enumerate(visible):
             idx = top + i
-            row = 6 + i
+            row = 5 + i
 
             name = u1.truncate(product['name'], name_length)
             description = u1.truncate(product['desc'], desc_width)
@@ -159,9 +171,10 @@ def draw_inventory(stdscr, inventory, selected, top, page_size, message=""):
         last = min(top + page_size, len(inventory))
         status = f"Visar {first}-{last} av {len(inventory)} | Markerad: {selected + 1}"
 
+    safe_addstr(stdscr, height - 4, 2, "-" * len(header), color(3))
     safe_addstr(stdscr, height - 3, 2, message or status, color(1))
-    safe_addstr(stdscr, height - 2, 2, "UP/DOWN eller W/S: flytta | PgUp/PgDn: sida")
-    safe_addstr(stdscr, height - 1, 2, "ENTER: produktdetaljer | L: lägg till | E: ändra | Q: avsluta")
+    safe_addstr(stdscr, height - 2, 2, "↑/↓ eller W/S: flytta | PgUp/PgDn: sida")
+    safe_addstr(stdscr, height - 1, 2, "Enter: visa | L: lägg till | E: ändra | Q: avsluta")
 
 def show_product(stdscr, product):
     while True:
