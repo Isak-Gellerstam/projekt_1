@@ -6,6 +6,88 @@ import curses
 min_width = 80
 min_height = 15
 
+def product_form(stdscr, inventory, index=None):
+    if index is None:
+        title = "LÄGG TILL PRODUKT"
+        next_id = max((item["id"] for item in inventory), default=-1) + 1
+        product = {"id": next_id, "name": "", "desc": "", "price": "", "produced": ""}
+    else:
+        title = "ÄNDRA PRODUKT"
+        product = inventory[index].copy()
+
+    fields = (
+        ("name", "Namn", str),
+        ("desc", "Beskrivning", str),
+        ("price", "Pris", float),
+        ("produced", "Antal tillverkade", int),
+    )
+
+    for field, label, field_type in fields:
+        value = product[field]
+        error = ""
+
+        while True:
+            value = read_field(stdscr, title, label, value, error)
+            if value is None:
+                return ""
+
+            if field_type is str:
+                if field == "name" and not value.strip():
+                    error = "Namnet får inte vara tomt."
+                    continue
+                product[field] = value.strip() if field == "name" else value
+            else:
+                try:
+                    number = field_type(value.replace(" ", "").replace(",", "."))
+                except ValueError:
+                    error = "Ange ett giltigt tal."
+                    continue
+
+                if not 0 <= number < float("inf"):
+                    error = "Ange ett ändligt tal som är 0 eller större."
+                    continue
+
+                product[field] = number
+
+            break
+
+    updated = inventory.copy()
+    if index is None:
+        updated.append(product)
+    else:
+        updated[index] = product
+
+    message = u1.save_products(updated)
+    if not message.startswith("Kunde inte"):
+        inventory[:] = updated
+    return message
+
+def read_field(stdscr, title, label, value, error=""):
+    text = str(value)
+
+    while True:
+        stdscr.erase()
+        _, width = stdscr.getmaxyx()
+
+        safe_addstr(stdscr, 2, 2, title, curses.A_BOLD)
+        safe_addstr(stdscr, 4, 2, label)
+        safe_addstr(stdscr, 5, 2, text[-max(1, width - 3):])
+        safe_addstr(stdscr, 7, 2, error)
+        safe_addstr(stdscr, 9, 2, "Enter sparar fältet | Esc avbryter")
+        stdscr.refresh()
+
+        key = stdscr.get_wch()
+
+        if key in ("\n", "\r", curses.KEY_ENTER):
+            return text
+        if key == "\x1b":
+            return None
+        if key in ("\b", "\x7f", curses.KEY_BACKSPACE):
+            text = text[:-1]
+
+        elif isinstance(key, str) and key.isprintable():
+            text += key
+
 def safe_addstr(window, y, x, text, attr=0):
     height, width = window.getmaxyx()
 
@@ -28,7 +110,7 @@ def color(number):
     return curses.A_NORMAL
 
 
-def draw_inventory(stdscr, inventory, selected, top, page_size):
+def draw_inventory(stdscr, inventory, selected, top, page_size, message=""):
     height, width = stdscr.getmaxyx()
 
     name_length = 20
@@ -45,8 +127,7 @@ def draw_inventory(stdscr, inventory, selected, top, page_size):
 
 
     if not inventory:
-            safe_addstr(stdscr, 2, 4, "no inventory", color(2))
-
+        status = "Inga produkter att visa"
     else:
         visible = inventory[top:top + page_size]
         for i, product in enumerate(visible):
@@ -66,24 +147,21 @@ def draw_inventory(stdscr, inventory, selected, top, page_size):
                 attr = curses.A_REVERSE | curses.A_BOLD
            
             elif product["price"] >= 100_000_000:
-                attr = color(6)
+                attr = color(4)
             elif product["price"] <= 30_000_000:
-                attr = color(7)
+                attr = color(2)
             else:
                 attr = color(5)
 
             safe_addstr(stdscr, row, 2, line, attr)
 
-        if inventory:
-            first = top + 1
-            last = min(top + page_size, len(inventory))
-            status = f"Visar {first}-{last} av {len(inventory)} | Markerad: {selected + 1}"
-        else:
-            status = "Inga produkter att visa"
+        first = top + 1
+        last = min(top + page_size, len(inventory))
+        status = f"Visar {first}-{last} av {len(inventory)} | Markerad: {selected + 1}"
 
-        safe_addstr(stdscr, height - 3, 2, status, color(1))
-        safe_addstr(stdscr, height - 2, 2, "UP/DOWN eller W/S: flytta | PgUp/PgDn: sida")
-        safe_addstr(stdscr, height - 1, 2, "ENTER: produktdetaljer | Q: avsluta")
+    safe_addstr(stdscr, height - 3, 2, message or status, color(1))
+    safe_addstr(stdscr, height - 2, 2, "UP/DOWN eller W/S: flytta | PgUp/PgDn: sida")
+    safe_addstr(stdscr, height - 1, 2, "ENTER: produktdetaljer | L: lägg till | E: ändra | Q: avsluta")
 
 def show_product(stdscr, product):
     while True:
@@ -131,6 +209,7 @@ def main(stdscr):
     selected = 0
 
     top = 0
+    message = ""
 
     while True:
 
@@ -158,13 +237,23 @@ def main(stdscr):
             top = 0
 
 
-        draw_inventory(stdscr, inventory, selected, top, page_size)
+        draw_inventory(stdscr, inventory, selected, top, page_size, message)
         stdscr.refresh()
         key = stdscr.getch()
+        message = ""
 
         if key in (ord("q"), ord("Q")):
             break
+
+        if key in (ord("l"), ord("L")):
+            message = product_form(stdscr, inventory)
+            continue
+
         if not inventory:
+            continue
+
+        if key in (ord("e"), ord("E")):
+            message = product_form(stdscr, inventory, selected)
             continue
 
         if key in (curses.KEY_UP, ord("w"), ord("W")):
