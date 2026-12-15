@@ -6,6 +6,29 @@ import curses
 min_width = 80
 min_height = 15
 
+def remove_product(stdscr, inventory, selected):
+    product = inventory[selected]
+
+    stdscr.erase()
+    safe_addstr(stdscr, 2, 2, "Ta bort den här produkten?", curses.A_BOLD)
+    safe_addstr(stdscr, 4, 2, f"ID {product['id']}  {product['name']}")
+    safe_addstr(stdscr, 6, 2, "J: ta bort | Övriga tangenter: avbryt")
+    stdscr.refresh()
+
+    if stdscr.getch() not in (ord("j"), ord("J")):
+        return ""
+
+    updated = inventory.copy()
+    updated.pop(selected)
+
+    message = u1.save_products(updated)
+
+    if message.startswith("Kunde inte"):
+        return message
+
+    inventory[:] = updated
+    return f"Tog bort {product['name']}."
+
 def product_form(stdscr, inventory, index=None):
     if index is None:
         title = "LÄGG TILL PRODUKT"
@@ -174,7 +197,7 @@ def draw_inventory(stdscr, inventory, selected, top, page_size, message=""):
     safe_addstr(stdscr, height - 4, 2, "-" * len(header), color(3))
     safe_addstr(stdscr, height - 3, 2, message or status, color(1))
     safe_addstr(stdscr, height - 2, 2, "↑/↓ eller W/S: flytta | PgUp/PgDn: sida")
-    safe_addstr(stdscr, height - 1, 2, "Enter: visa | L: lägg till | E: ändra | Q: avsluta")
+    safe_addstr(stdscr, height - 1, 2, "Enter: visa | L: lägg till | E: ändra | T: ta bort| Q: avsluta")
 
 def show_product(stdscr, product):
     while True:
@@ -258,7 +281,7 @@ def main(stdscr):
         if key in (ord("q"), ord("Q")):
             break
 
-        if key in (ord("l"), ord("L")):
+        if key in (ord("l"), ord("n")):
             message = product_form(stdscr, inventory)
             continue
 
@@ -267,6 +290,10 @@ def main(stdscr):
 
         if key in (ord("e"), ord("E")):
             message = product_form(stdscr, inventory, selected)
+            continue
+
+        if key in (ord("t"), ord("T")):
+            message = remove_product(stdscr, inventory, selected)
             continue
 
         if key in (curses.KEY_UP, ord("w"), ord("W")):
