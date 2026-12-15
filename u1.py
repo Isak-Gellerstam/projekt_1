@@ -26,7 +26,7 @@ def load_data(filename):
                 price = float(row['price'])
                 produced = int(row['produced'])
             except (ValueError, KeyError, TypeError):
-                continue    # hoppa över felaktiga rader
+                continue
 
             products.append(
                 {
